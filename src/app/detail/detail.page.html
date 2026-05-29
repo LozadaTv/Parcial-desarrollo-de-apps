@@ -1,0 +1,36 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" text="Volver"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Detalle</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="detail-shell">
+    <section class="feedback-card" *ngIf="loading">
+      <ion-spinner name="crescent"></ion-spinner>
+      <ion-text>
+        <h2>Cargando detalle</h2>
+        <p>Consultando información del Digimon...</p>
+      </ion-text>
+    </section>
+
+    <section class="feedback-card error" *ngIf="!loading && errorMessage">
+      <ion-text>
+        <h2>Error de carga</h2>
+        <p>{{ errorMessage }}</p>
+      </ion-text>
+    </section>
+
+    <ion-card class="detail-card" *ngIf="!loading && !errorMessage && item">
+      <img [src]="getItemImage()" [alt]="getItemName()" />
+      <ion-card-content>
+        <p class="badge-id">ID #{{ getItemId() }}</p>
+        <h1>{{ getItemName() }}</h1>
+        <p class="level">{{ getItemLevel() }}</p>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

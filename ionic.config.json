@@ -1,0 +1,7 @@
+{
+  "name": "mi-proyecto-parcial",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

@@ -1,0 +1,77 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>DigiDex</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-refresher slot="fixed" (ionRefresh)="onRefresh($event)">
+    <ion-refresher-content pullingText="Desliza para recargar" refreshingSpinner="crescent" refreshingText="Actualizando DigiDex..."></ion-refresher-content>
+  </ion-refresher>
+
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">DigiDex</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <div class="page-shell">
+    <section class="hero-card">
+      <p class="eyebrow">Consulta remota</p>
+      <h1>Digimon disponibles desde una API pública</h1>
+      <p class="subtitle">La app carga la colección, permite buscar dentro del arreglo local y presenta avatar, nombre y level en cada registro.</p>
+    </section>
+
+    <section class="search-card" *ngIf="!loading && !errorMessage">
+      <ion-searchbar
+        placeholder="Buscar personaje"
+        [value]="searchTerm"
+        debounce="0"
+        (ionInput)="onSearch($event)"
+      ></ion-searchbar>
+    </section>
+
+    <section class="feedback-card" *ngIf="loading">
+      <ion-spinner name="crescent"></ion-spinner>
+      <ion-text>
+        <h2>Sincronizando información</h2>
+        <p>Esperando la respuesta del servidor de Digimon...</p>
+      </ion-text>
+    </section>
+
+    <section class="feedback-card error" *ngIf="!loading && errorMessage">
+      <ion-text>
+        <h2>No se pudo completar la carga</h2>
+        <p>{{ errorMessage }}</p>
+      </ion-text>
+    </section>
+
+    <section class="results-card" *ngIf="!loading && !errorMessage">
+      <ion-text>
+        <h2>Resultados</h2>
+        <p>{{ filteredItems.length }} registros visibles de {{ items.length }} cargados.</p>
+      </ion-text>
+
+      <ion-list lines="none" *ngIf="filteredItems.length > 0; else emptyState">
+        <ion-item *ngFor="let item of filteredItems" [routerLink]="['/detail', item.id, getItemName(item)]" detail="true" button>
+          <ion-avatar slot="start">
+            <img [src]="getItemImage(item)" [alt]="getItemName(item)" />
+          </ion-avatar>
+          <ion-label>
+            <h3>{{ getItemName(item) }}</h3>
+            <p>{{ getItemLevel(item) }}</p>
+          </ion-label>
+        </ion-item>
+      </ion-list>
+
+      <ng-template #emptyState>
+        <section class="feedback-card empty">
+          <ion-text>
+            <h2>Sin coincidencias</h2>
+            <p>No hay registros que coincidan con la búsqueda actual.</p>
+          </ion-text>
+        </section>
+      </ng-template>
+    </section>
+  </div>
+</ion-content>
